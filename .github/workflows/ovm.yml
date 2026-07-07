@@ -24,3 +24,6 @@ jobs:
       - name: Connect to Pure Container
         uses: mxschmitt/action-tmate@v3
         timeout-minutes: 360
+        with:
+          # 限制仅触发此 workflow 的用户（Actor）可以连接
+          limit-access-to-actor: true
