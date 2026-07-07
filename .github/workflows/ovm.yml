@@ -1,5 +1,6 @@
 name: Online VM with ssh
-on: [push]
+on: 
+  workflow_dispatch:
 jobs:
   pure-env:
     runs-on: ubuntu-latest # 使用 GitHub 基础宿主机
@@ -9,9 +10,17 @@ jobs:
       image: ubuntu:22.04
     steps:
       - name: Prepare connection tools
-        run:
+        run: |
           apt-get update
           apt-get install -y sudo openssh-client
+      - name: Install dependencies (需要临时提权)
+        run: |
+          sudo apt-get update && sudo apt-get install -y openssh-client
+
+      - name: Run application (此时完全是非 root 状态)
+        run: |
+          whoami 
+          # 输出将是 runner，而不是 root
       - name: Connect to Pure Container
         uses: mxschmitt/action-tmate@v3
         timeout-minutes: 360
