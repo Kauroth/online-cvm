@@ -1,0 +1,17 @@
+name: Online VM with ssh
+on: [push]
+jobs:
+  pure-env:
+    runs-on: ubuntu-latest # 使用 GitHub 基础宿主机
+    
+    # 核心：直接在官方最纯净的 ubuntu:22.04 容器镜像内运行整个任务
+    container:
+      image: ubuntu:22.04
+    steps:
+      - name: Prepare connection tools
+        run:
+          apt-get update
+          apt-get install -y sudo openssh-client
+      - name: Connect to Pure Container
+        uses: mxschmitt/action-tmate@v3
+        timeout-minutes: 360
