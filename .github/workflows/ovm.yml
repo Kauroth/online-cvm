@@ -3,24 +3,16 @@ on:
   workflow_dispatch:
 jobs:
   pure-env:
-    runs-on: ubuntu-latest # 使用 GitHub 基础宿主机
-    
-    # 核心：直接在官方最纯净的 ubuntu:22.04 容器镜像内运行整个任务
-    container:
-      image: ubuntu:22.04
+    runs-on: ubuntu-22.04 # 使用 GitHub 基础宿主机
     steps:
-      - name: Prepare connection tools
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+      
+      - name: Install OpenWrt Dependencies
         run: |
-          apt-get update
-          apt-get install -y sudo openssh-client
-      - name: Install dependencies (需要临时提权)
-        run: |
-          sudo apt-get update && sudo apt-get install -y openssh-client
-
-      - name: Run application (此时完全是非 root 状态)
-        run: |
-          whoami 
-          # 输出将是 runner，而不是 root
+          sudo apt-get update
+          sudo apt-get install -y ack antlr3 asciidoc autoconf automake autopoint binutils bison build-essential bzip2 ccache cmake cpio curl device-tree-compiler fastjar flex gawk gettext gcc-multilib g++-multilib git gperf haveged help2man intltool libc6-dev-i386 libelf-dev libglib2.0-dev libgmp3-dev libltdl-dev libmpc-dev libmpfr-dev libncurses5-dev libncursesw5-dev libreadline-dev libssl-dev libtool lrzsz mkisofs msmtp nano ninja-build p7zip p7zip-full patch pkgconf python3 python3-pip python3-ply python3-docutils qemu-utils rsync scons squashfs-tools subversion swig texinfo uglifyjs upx-ucl unzip vim wget xmlto xz-utils zlib1g-dev
+          
       - name: Connect to Pure Container
         uses: mxschmitt/action-tmate@v3
         timeout-minutes: 360
